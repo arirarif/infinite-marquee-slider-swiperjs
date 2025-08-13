@@ -93,7 +93,9 @@ function ims_uninstall_cleanup() {
         $option_names = array(
             'ims_plugin_version',
             'ims_settings',
-            'ims_activation_time'
+            'ims_activation_time',
+            'ims_max_images',
+            'ims_cache_duration'
         );
         
         foreach ( $option_names as $option_name ) {
@@ -119,6 +121,10 @@ ims_uninstall_cleanup();
 // Security: Final verification - ensure we're still in uninstall context
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
     exit;
+}
+
+function refreshPreview() {
+    imageList.empty().append('<li class=\"loading\">' + '" . esc_js( __( 'Loading images...', 'infinite-marquee-slider' ) ) . "' + '</li>');
 }
 
 
